@@ -4,149 +4,275 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d1c">
-  <meta name="description" content="MG MOBILES - Explore premium smartphones at great prices.">
-  <title>MG MOBILES | Premium Experience</title>
-
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="MG MOBILES — discover, compare and shop smartphones.">
+  <title>MG MOBILES | Ultimate AI PRO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-
-  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
 
-  <header class="navbar">
-    <a href="#home" class="logo">📱 MG <span>MOBILES</span></a>
-
-    <nav id="mainNav">
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <span class="brand-icon">📱</span>
+      <span>MG <b>MOBILES</b><small>ULTIMATE AI PRO</small></span>
+    </a>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
       <a href="#home">Home</a>
       <a href="#mobiles">Mobiles</a>
-      <a href="#wishlist">Wishlist <span id="wishlistCount">0</span></a>
-      <a href="#cart">Cart <span id="cartCount">0</span></a>
+      <a href="#ai">AI Finder</a>
+      <a href="#wishlist">Wishlist <span class="nav-count" id="wishlistCount">0</span></a>
+      <a href="#compare">Compare</a>
+      <a href="#cart">Cart <span class="nav-count" id="cartCount">0</span></a>
+      <a href="#orders">Orders</a>
       <a href="#contact">Contact</a>
     </nav>
-
-    <div class="nav-actions">
-      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☀️</button>
-      <button id="menuToggle" class="menu-btn" aria-label="Open menu">☰</button>
-    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☀</button>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-content reveal">
-        <span class="badge">✦ PREMIUM MOBILE EXPERIENCE</span>
-        <h1>Find Your <span>Perfect</span><br>Smartphone.</h1>
-        <p>Discover powerful smartphones, stunning designs and amazing technology — all in one place.</p>
-
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i></i> PREMIUM SMARTPHONE STORE</span>
+        <h1>Find Your <span>Next-Level</span><br>Smartphone.</h1>
+        <p>Explore top brands, compare specifications and discover a phone that matches your style and budget.</p>
         <div class="hero-actions">
-          <a href="#mobiles" class="primary-btn">Explore Mobiles <span>→</span></a>
-          <a href="#contact" class="outline-btn">Contact Us</a>
+          <a class="btn btn-primary" href="#mobiles">Explore Mobiles ↗</a>
+          <a class="btn btn-ghost" href="#ai">Try AI Finder ✨</a>
         </div>
-
         <div class="hero-stats">
-          <div><strong>Premium</strong><small>Quality Collection</small></div>
-          <div><strong>Top Brands</strong><small>Latest Smartphones</small></div>
-          <div><strong>Best Value</strong><small>Smart Shopping</small></div>
+          <div><b>8+</b><small>Demo Mobiles</small></div>
+          <div><b>6</b><small>Top Brands</small></div>
+          <div><b>24/7</b><small>Smart Assistant</small></div>
         </div>
       </div>
-
       <div class="hero-visual reveal">
-        <div class="hero-orbit orbit-one"></div>
-        <div class="hero-orbit orbit-two"></div>
-        <div class="hero-phone">📱</div>
-        <div class="floating-tag tag-top">✦ Next Generation</div>
-        <div class="floating-tag tag-bottom">⚡ Smart Technology</div>
+        <div class="hero-orbit orbit-a"></div>
+        <div class="hero-orbit orbit-b"></div>
+        <div class="hero-phone">
+          <div class="phone-camera"></div>
+          <div class="phone-screen"><span>MG</span><b>MOBILES</b><small>DISCOVER MORE</small></div>
+        </div>
+        <div class="float-chip chip-top">✦ AI RECOMMENDED</div>
+        <div class="float-chip chip-bottom">⚡ Premium Collection</div>
       </div>
+    </section>
+
+    <section class="section trust-strip">
+      <div>🚚 <span>Demo delivery tracking</span></div>
+      <div>🔒 <span>Safe demo experience</span></div>
+      <div>💬 <span>Product assistance</span></div>
+      <div>✨ <span>Smart recommendations</span></div>
     </section>
 
     <section class="section" id="mobiles">
-      <div class="section-heading reveal">
-        <span class="badge">OUR COLLECTION</span>
-        <h2>Explore <span>Mobiles</span></h2>
-        <p>Find the smartphone that matches your style.</p>
+      <div class="section-heading">
+        <div><span class="eyebrow">OUR COLLECTION</span><h2>Explore <span>Mobiles</span></h2><p>Choose your favourite device from our collection.</p></div>
+        <button class="btn btn-ghost" id="voiceSearchBtn">🎙 Voice Search</button>
       </div>
-
-      <div class="toolbar reveal">
-        <input type="search" id="searchInput" placeholder="🔍 Search mobiles..." aria-label="Search mobiles">
-
-        <select id="brandFilter" aria-label="Filter by brand">
-          <option value="all">All Brands</option>
-        </select>
-
-        <select id="sortFilter" aria-label="Sort products">
-          <option value="default">Default Sorting</option>
+      <div class="toolbar glass-panel">
+        <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search mobile name or brand..."><span class="shortcut">SEARCH</span></label>
+        <select id="brandFilter"><option value="all">All brands</option></select>
+        <select id="sortFilter">
+          <option value="featured">Featured</option>
           <option value="low">Price: Low to High</option>
           <option value="high">Price: High to Low</option>
-          <option value="name">Name: A to Z</option>
+          <option value="rating">Top Rated</option>
+        </select>
+        <select id="ramFilter">
+          <option value="all">Any RAM</option>
+          <option value="6">6 GB+</option>
+          <option value="8">8 GB+</option>
+          <option value="12">12 GB+</option>
         </select>
       </div>
-
-      <div class="category-row reveal" id="categoryRow">
-        <button class="category-btn active" data-category="all">All</button>
-        <button class="category-btn" data-category="Apple">Apple</button>
-        <button class="category-btn" data-category="Samsung">Samsung</button>
-        <button class="category-btn" data-category="Vivo">Vivo</button>
-        <button class="category-btn" data-category="Oppo">Oppo</button>
-        <button class="category-btn" data-category="Redmi">Redmi</button>
-        <button class="category-btn" data-category="Realme">Realme</button>
+      <div class="category-row" id="categoryRow">
+        <button class="category-pill active" data-category="all">All Mobiles</button>
+        <button class="category-pill" data-category="Apple">Apple</button>
+        <button class="category-pill" data-category="Samsung">Samsung</button>
+        <button class="category-pill" data-category="Vivo">Vivo</button>
+        <button class="category-pill" data-category="Oppo">Oppo</button>
+        <button class="category-pill" data-category="Redmi">Redmi</button>
+        <button class="category-pill" data-category="Realme">Realme</button>
       </div>
-
+      <div class="result-line"><span id="resultCount">Loading mobiles...</span><span>Sample demo prices</span></div>
       <div class="product-grid" id="productGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>No mobiles found!</p>
+      <div class="empty-state" id="emptyState" hidden>
+        <div>🔎</div><h3>No mobiles found</h3>
+        <p>Try another search or clear your filters.</p>
+        <button class="btn btn-primary" id="resetFilters">Clear filters</button>
+      </div>
     </section>
 
-    <section class="section wishlist-section" id="wishlist">
-      <div class="section-heading reveal">
-        <span class="badge">YOUR FAVOURITES</span>
-        <h2>My <span>Wishlist</span> ❤️</h2>
-        <p>Your saved smartphones in one place.</p>
+    <section class="section ai-section" id="ai">
+      <div class="section-heading">
+        <div><span class="eyebrow">SMART SHOPPING</span><h2>AI Mobile <span>Finder</span></h2><p>Tell us your budget and usage.</p></div>
+        <span class="ai-tag">✦ AI PRO</span>
       </div>
-
-      <div class="product-grid" id="wishlistGrid"></div>
-      <p class="empty-state" id="wishlistEmpty">Your wishlist is empty.</p>
-    </section>
-
-    <section class="section cart-section" id="cart">
-      <div class="section-heading reveal">
-        <span class="badge">YOUR PURCHASE</span>
-        <h2>Shopping <span>Cart</span> 🛒</h2>
-        <p>Review your selected smartphones.</p>
-      </div>
-
-      <div id="cartItems" class="cart-items"></div>
-
-      <div class="cart-summary">
-        <h3>Total: <span id="cartTotal">₹0</span></h3>
-        <div class="cart-buttons">
-          <button id="clearCart" class="secondary-btn">Clear Cart</button>
-          <button id="checkoutBtn" class="primary-btn">Place Order →</button>
+      <div class="ai-layout">
+        <div class="glass-panel ai-form">
+          <label for="aiBudget">Your budget</label>
+          <div class="budget-value" id="budgetValue">₹30,000</div>
+          <input id="aiBudget" type="range" min="10000" max="150000" step="5000" value="30000">
+          <div class="range-labels"><span>₹10K</span><span>₹1.5L</span></div>
+          <label for="aiUsage">Main usage</label>
+          <select id="aiUsage">
+            <option value="allround">All-round performance</option>
+            <option value="camera">Photography & video</option>
+            <option value="gaming">Gaming</option>
+            <option value="battery">Battery life</option>
+            <option value="daily">Daily use & study</option>
+          </select>
+          <button class="btn btn-primary full-btn" id="aiFindBtn">Find My Mobile ✨</button>
+          <div id="aiResult" class="ai-result" aria-live="polite">Your recommendations will appear here.</div>
+        </div>
+        <div class="glass-panel chat-panel">
+          <div class="chat-head">
+            <div class="bot-avatar">✦</div>
+            <div><b>MG Smart Assistant</b><small><i class="online-dot"></i> Demo assistant online</small></div>
+            <span class="ai-tag">BETA</span>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble bot">Hi! Ask me about budget, camera, gaming or battery. 😊</div>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" type="text" placeholder="Ask about mobiles..." autocomplete="off">
+            <button class="btn btn-primary" type="submit">➤</button>
+          </form>
+          <small class="muted">Rule-based demo assistant. Not a live AI service.</small>
         </div>
       </div>
     </section>
 
-    <section class="contact-section reveal" id="contact">
-      <span class="badge">LET'S CONNECT</span>
-      <h2>Welcome to <span>MG MOBILES</span></h2>
-      <p>Your trusted destination for smartphones.</p>
-      <p>📍 Pallipalayam, Tamil Nadu</p>
-      <a href="https://wa.me/" target="_blank" rel="noopener" class="primary-btn">WhatsApp Support ↗</a>
+    <section class="section" id="wishlist">
+      <div class="section-heading"><div><span class="eyebrow">SAVED FOR LATER</span><h2>Your <span>Wishlist</span></h2></div></div>
+      <div class="product-grid compact-grid" id="wishlistGrid"></div>
+      <div class="empty-note" id="wishlistEmpty">♡ Your wishlist is empty.</div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-heading">
+        <div><span class="eyebrow">SIDE-BY-SIDE</span><h2>Mobile <span>Comparison</span></h2><p>Compare up to three mobiles.</p></div>
+        <button class="btn btn-ghost" id="clearCompareBtn">Clear comparison</button>
+      </div>
+      <div class="glass-panel compare-area" id="compareArea"><div class="empty-note">No mobiles selected.</div></div>
+    </section>
+
+    <section class="section" id="cart">
+      <div class="section-heading">
+        <div><span class="eyebrow">READY WHEN YOU ARE</span><h2>Shopping <span>Cart</span></h2></div>
+        <button class="btn btn-ghost" id="clearCartBtn">Clear cart</button>
+      </div>
+      <div class="cart-layout">
+        <div class="glass-panel cart-items" id="cartItems"><div class="empty-note">Your cart is empty.</div></div>
+        <aside class="glass-panel cart-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row"><span>Subtotal</span><b id="cartSubtotal">₹0</b></div>
+          <div class="summary-row"><span>Discount</span><b id="cartDiscount">₹0</b></div>
+          <div class="summary-row total-row"><span>Total</span><b id="cartTotal">₹0</b></div>
+          <div class="coupon-row"><input id="couponInput" placeholder="Coupon code"><button class="btn btn-ghost" id="applyCouponBtn">Apply</button></div>
+          <p class="coupon-hint" id="couponMessage">Try MG100 or WELCOME5.</p>
+          <a class="btn btn-primary full-btn" href="#checkout">Continue to checkout →</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section checkout-section" id="checkout">
+      <div class="section-heading"><div><span class="eyebrow">DEMO CHECKOUT</span><h2>Place Your <span>Order</span></h2><p>No payment will be collected.</p></div></div>
+      <form class="glass-panel checkout-form" id="checkoutForm">
+        <div class="form-grid">
+          <label>Full name<input name="name" required minlength="2" placeholder="Your name"></label>
+          <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+          <label>Phone<input name="phone" type="tel" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number"></label>
+          <label>City<input name="city" required placeholder="Your city"></label>
+          <label class="wide-field">Address<textarea name="address" required rows="3" placeholder="Sample address"></textarea></label>
+        </div>
+        <div class="checkout-bottom">
+          <p id="checkoutMessage" class="muted">Demo order only.</p>
+          <button class="btn btn-primary" type="submit">Confirm Demo Order ↗</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="section" id="orders">
+      <div class="section-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Order <span>History</span></h2></div></div>
+      <div class="glass-panel table-wrap" id="orderHistory"><div class="empty-note">No demo orders yet.</div></div>
+    </section>
+
+    <section class="section" id="recent">
+      <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT</span><h2>Recently <span>Viewed</span></h2></div></div>
+      <div class="product-grid compact-grid" id="recentGrid"></div>
+      <div class="empty-note" id="recentEmpty">Recently viewed mobiles will appear here.</div>
+    </section>
+
+    <section class="section" id="offers">
+      <div class="offer-banner">
+        <div><span class="eyebrow">MG EXCLUSIVE</span><h2>Smart choices. <span>Special offers.</span></h2><p>Try coupon: <b>MG100</b> or <b>WELCOME5</b>.</p></div>
+        <div class="offer-stamp">SAVE<br><b>₹100</b></div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="section-heading"><div><span class="eyebrow">COMMUNITY FEEDBACK</span><h2>Customer <span>Reviews</span></h2></div></div>
+      <div class="review-layout">
+        <form class="glass-panel review-form" id="reviewForm">
+          <h3>Write a review</h3>
+          <label>Your name<input name="name" required></label>
+          <label>Rating<select name="rating"><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very good</option><option value="3">★★★ - Good</option><option value="2">★★ - Fair</option><option value="1">★ - Needs improvement</option></select></label>
+          <label>Your review<textarea name="comment" required rows="3"></textarea></label>
+          <button class="btn btn-primary full-btn">Submit review</button>
+        </form>
+        <div class="review-list" id="reviewList"><div class="empty-note">Be the first to leave a demo review.</div></div>
+      </div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <div class="section-heading">
+        <div><span class="eyebrow">STORE TOOLS</span><h2>Demo <span>Admin Panel</span></h2><p>Browser-only demo; not secure admin access.</p></div>
+        <button class="btn btn-ghost" id="adminToggleBtn">Show admin tools</button>
+      </div>
+      <div class="glass-panel admin-panel" id="adminPanel" hidden>
+        <form id="adminForm" class="form-grid">
+          <label>Product name<input name="name" required></label>
+          <label>Brand<input name="brand" required></label>
+          <label>Price (₹)<input name="price" type="number" min="1" required></label>
+          <label>Image URL<input name="image" type="url"></label>
+          <label>RAM (GB)<input name="ram" type="number" min="1" value="8"></label>
+          <label>Rating<input name="rating" type="number" min="1" max="5" step="0.1" value="4.3"></label>
+          <button class="btn btn-primary wide-field" type="submit">Add demo product</button>
+        </form>
+        <div id="adminProductList" class="admin-product-list"></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="contact-card">
+        <div><span class="eyebrow">NEED A HAND?</span><h2>Let's find your <span>perfect phone.</span></h2><p>Contact MG MOBILES demo support.</p></div>
+        <a class="btn btn-primary" href="https://wa.me/910000000000?text=Hello%20MG%20MOBILES" target="_blank" rel="noopener">WhatsApp Support ↗</a>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <a href="#home" class="footer-logo">📱 MG MOBILES</a>
-    <p>© <span id="year"></span> MG MOBILES. All Rights Reserved.</p>
-    <a href="#home">Back to Home ↑</a>
+  <footer class="site-footer">
+    <a class="brand" href="#home"><span class="brand-icon">📱</span><span>MG <b>MOBILES</b><small>ULTIMATE AI PRO</small></span></a>
+    <p>© <span id="year"></span> MG MOBILES. Demo shopping experience.</p>
+    <a href="#home">Back to top ↑</a>
   </footer>
 
-  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <button class="back-top" id="backToTop" aria-label="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="product-modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
   <script src="./script.js"></script>
 </body>
 </html>
