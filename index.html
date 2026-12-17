@@ -4,10 +4,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MG MOBILES | Premium Mobile Store</title>
+  <meta name="theme-color" content="#080d1c">
+  <meta name="description" content="MG MOBILES - Explore premium smartphones at great prices.">
+  <title>MG MOBILES | Premium Experience</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
   <header class="navbar">
     <a href="#home" class="logo">📱 MG <span>MOBILES</span></a>
@@ -17,38 +27,58 @@
       <a href="#mobiles">Mobiles</a>
       <a href="#wishlist">Wishlist <span id="wishlistCount">0</span></a>
       <a href="#cart">Cart <span id="cartCount">0</span></a>
+      <a href="#contact">Contact</a>
     </nav>
 
-    <button id="themeToggle" class="theme-btn">🌙</button>
-    <button id="menuToggle" class="menu-btn">☰</button>
+    <div class="nav-actions">
+      <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☀️</button>
+      <button id="menuToggle" class="menu-btn" aria-label="Open menu">☰</button>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-content">
-        <span class="badge">⭐ PREMIUM MOBILE STORE</span>
-        <h1>Find Your <span>Perfect</span> Smartphone</h1>
-        <p>Discover the latest smartphones at the best prices.</p>
-        <a href="#mobiles" class="primary-btn">Explore Mobiles →</a>
+      <div class="hero-content reveal">
+        <span class="badge">✦ PREMIUM MOBILE EXPERIENCE</span>
+        <h1>Find Your <span>Perfect</span><br>Smartphone.</h1>
+        <p>Discover powerful smartphones, stunning designs and amazing technology — all in one place.</p>
+
+        <div class="hero-actions">
+          <a href="#mobiles" class="primary-btn">Explore Mobiles <span>→</span></a>
+          <a href="#contact" class="outline-btn">Contact Us</a>
+        </div>
+
+        <div class="hero-stats">
+          <div><strong>Premium</strong><small>Quality Collection</small></div>
+          <div><strong>Top Brands</strong><small>Latest Smartphones</small></div>
+          <div><strong>Best Value</strong><small>Smart Shopping</small></div>
+        </div>
       </div>
-      <div class="hero-icon">📱</div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-phone">📱</div>
+        <div class="floating-tag tag-top">✦ Next Generation</div>
+        <div class="floating-tag tag-bottom">⚡ Smart Technology</div>
+      </div>
     </section>
 
     <section class="section" id="mobiles">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <span class="badge">OUR COLLECTION</span>
         <h2>Explore <span>Mobiles</span></h2>
-        <p>Choose your favourite smartphone.</p>
+        <p>Find the smartphone that matches your style.</p>
       </div>
 
-      <div class="toolbar">
-        <input type="search" id="searchInput" placeholder="🔍 Search mobiles...">
+      <div class="toolbar reveal">
+        <input type="search" id="searchInput" placeholder="🔍 Search mobiles..." aria-label="Search mobiles">
 
-        <select id="brandFilter">
+        <select id="brandFilter" aria-label="Filter by brand">
           <option value="all">All Brands</option>
         </select>
 
-        <select id="sortFilter">
+        <select id="sortFilter" aria-label="Sort products">
           <option value="default">Default Sorting</option>
           <option value="low">Price: Low to High</option>
           <option value="high">Price: High to Low</option>
@@ -56,7 +86,7 @@
         </select>
       </div>
 
-      <div class="category-row" id="categoryRow">
+      <div class="category-row reveal" id="categoryRow">
         <button class="category-btn active" data-category="all">All</button>
         <button class="category-btn" data-category="Apple">Apple</button>
         <button class="category-btn" data-category="Samsung">Samsung</button>
@@ -71,42 +101,51 @@
     </section>
 
     <section class="section wishlist-section" id="wishlist">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <span class="badge">YOUR FAVOURITES</span>
         <h2>My <span>Wishlist</span> ❤️</h2>
+        <p>Your saved smartphones in one place.</p>
       </div>
+
       <div class="product-grid" id="wishlistGrid"></div>
       <p class="empty-state" id="wishlistEmpty">Your wishlist is empty.</p>
     </section>
 
     <section class="section cart-section" id="cart">
-      <div class="section-heading">
+      <div class="section-heading reveal">
         <span class="badge">YOUR PURCHASE</span>
         <h2>Shopping <span>Cart</span> 🛒</h2>
+        <p>Review your selected smartphones.</p>
       </div>
 
       <div id="cartItems" class="cart-items"></div>
 
       <div class="cart-summary">
         <h3>Total: <span id="cartTotal">₹0</span></h3>
-        <button id="clearCart" class="secondary-btn">Clear Cart</button>
-        <button id="checkoutBtn" class="primary-btn">Place Order</button>
+        <div class="cart-buttons">
+          <button id="clearCart" class="secondary-btn">Clear Cart</button>
+          <button id="checkoutBtn" class="primary-btn">Place Order →</button>
+        </div>
       </div>
     </section>
 
-    <section class="contact-section" id="contact">
+    <section class="contact-section reveal" id="contact">
+      <span class="badge">LET'S CONNECT</span>
       <h2>Welcome to <span>MG MOBILES</span></h2>
       <p>Your trusted destination for smartphones.</p>
       <p>📍 Pallipalayam, Tamil Nadu</p>
-      <a href="https://wa.me/" target="_blank" rel="noopener" class="primary-btn">WhatsApp Support</a>
+      <a href="https://wa.me/" target="_blank" rel="noopener" class="primary-btn">WhatsApp Support ↗</a>
     </section>
   </main>
 
   <footer>
+    <a href="#home" class="footer-logo">📱 MG MOBILES</a>
     <p>© <span id="year"></span> MG MOBILES. All Rights Reserved.</p>
+    <a href="#home">Back to Home ↑</a>
   </footer>
 
-  <div class="toast" id="toast"></div>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./script.js"></script>
 </body>
