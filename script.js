@@ -1,7 +1,7 @@
 
-// =====================================
-// MG MOBILES - COMPLETE JAVASCRIPT
-// =====================================
+/* =====================================
+   MG MOBILES - PREMIUM JAVASCRIPT
+===================================== */
 
 // PRODUCT DATABASE
 const products = [
@@ -63,34 +63,48 @@ const products = [
   }
 ];
 
-// LOAD SAVED DATA
+// SAFE LOCAL STORAGE
 function loadData(key) {
   try {
-    return JSON.parse(localStorage.getItem(key)) || [];
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     return [];
   }
 }
 
-let cart = loadData("mgCart");
-let wishlist = loadData("mgWishlist");
+let cart = loadData("mgCart")
+  .filter(item =>
+    item &&
+    Number.isInteger(item.id) &&
+    Number.isInteger(item.quantity) &&
+    item.quantity > 0
+  );
+
+let wishlist = loadData("mgWishlist")
+  .filter(id => Number.isInteger(id));
+
 let selectedCategory = "all";
 
-// ELEMENTS
+// HTML ELEMENTS
 const productGrid = document.getElementById("productGrid");
 const wishlistGrid = document.getElementById("wishlistGrid");
 const cartItems = document.getElementById("cartItems");
+
 const searchInput = document.getElementById("searchInput");
 const brandFilter = document.getElementById("brandFilter");
 const sortFilter = document.getElementById("sortFilter");
+
 const emptyState = document.getElementById("emptyState");
 const wishlistEmpty = document.getElementById("wishlistEmpty");
+
 const cartCount = document.getElementById("cartCount");
 const wishlistCount = document.getElementById("wishlistCount");
 const cartTotal = document.getElementById("cartTotal");
+
 const toast = document.getElementById("toast");
 
-// CURRENCY FORMAT
+// PRICE FORMAT
 function formatPrice(price) {
   return "₹" + Number(price).toLocaleString("en-IN");
 }
@@ -101,17 +115,21 @@ function saveData() {
   localStorage.setItem("mgWishlist", JSON.stringify(wishlist));
 }
 
-// TOAST MESSAGE
+// TOAST
+let toastTimer;
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
 
-  setTimeout(() => {
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
     toast.classList.remove("show");
   }, 2200);
 }
 
-// BRAND FILTER OPTIONS
+// BRAND FILTER
 function fillBrands() {
   const brands = [...new Set(products.map(product => product.brand))];
 
@@ -129,29 +147,40 @@ function createProductCard(product) {
 
   return `
     <article class="product-card">
+
       <img
         class="product-image"
         src="${product.image}"
         alt="${product.name}"
         loading="lazy"
-        onerror="this.src='https://placehold.co/400x400?text=Mobile'">
+        onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=MG+MOBILES';">
 
       <p class="brand-name">${product.brand}</p>
+
       <h3>${product.name}</h3>
+
       <p class="price">${formatPrice(product.price)}</p>
 
       <div class="card-actions">
-        <button class="add-btn" onclick="addToCart(${product.id})">
+
+        <button
+          class="add-btn"
+          onclick="addToCart(${product.id})">
           Add to Cart
         </button>
 
-        <button class="wish-btn" onclick="toggleWishlist(${product.id})">
+        <button
+          class="wish-btn"
+          onclick="toggleWishlist(${product.id})">
           ${isWishlisted ? "❤️ Saved" : "♡ Wishlist"}
         </button>
 
-        <button class="details-btn" onclick="showDetails(${product.id})">
+        <button
+          class="details-btn"
+          onclick="showDetails(${product.id})">
           Details
         </button>
+
       </div>
     </article>
   `;
@@ -173,7 +202,9 @@ function renderProducts() {
   }
 
   if (brand !== "all") {
-    filtered = filtered.filter(product => product.brand === brand);
+    filtered = filtered.filter(product =>
+      product.brand === brand
+    );
   }
 
   if (selectedCategory !== "all") {
@@ -184,29 +215,42 @@ function renderProducts() {
 
   if (sort === "low") {
     filtered.sort((a, b) => a.price - b.price);
-  } else if (sort === "high") {
+  }
+
+  if (sort === "high") {
     filtered.sort((a, b) => b.price - a.price);
-  } else if (sort === "name") {
+  }
+
+  if (sort === "name") {
     filtered.sort((a, b) => a.name.localeCompare(b.name));
   }
 
   productGrid.innerHTML = filtered.map(createProductCard).join("");
+
   emptyState.hidden = filtered.length !== 0;
 }
 
 // ADD TO CART
 function addToCart(id) {
+  const product = products.find(item => item.id === id);
+
+  if (!product) return;
+
   const existing = cart.find(item => item.id === id);
 
   if (existing) {
     existing.quantity++;
   } else {
-    cart.push({ id, quantity: 1 });
+    cart.push({
+      id: id,
+      quantity: 1
+    });
   }
 
   saveData();
   updateCart();
-  showToast("Mobile added to cart!");
+
+  showToast(product.name + " added to cart!");
 }
 
 // UPDATE CART
@@ -215,30 +259,35 @@ function updateCart() {
     products.some(product => product.id === item.id)
   );
 
-  saveData();
-
   const totalQuantity = cart.reduce(
-    (sum, item) => sum + item.quantity, 0
+    (sum, item) => sum + item.quantity,
+    0
   );
 
   cartCount.textContent = totalQuantity;
 
+  let total = 0;
+
   if (cart.length === 0) {
-    cartItems.innerHTML = '<p class="empty-state">Your cart is empty.</p>';
+    cartItems.innerHTML =
+      '<p class="empty-state">Your cart is empty. Add some mobiles!</p>';
+
     cartTotal.textContent = formatPrice(0);
+
+    saveData();
     return;
   }
 
-  let total = 0;
-
   cartItems.innerHTML = cart.map(item => {
     const product = products.find(p => p.id === item.id);
+
     const subtotal = product.price * item.quantity;
 
     total += subtotal;
 
     return `
       <div class="cart-item">
+
         <img src="${product.image}" alt="${product.name}">
 
         <div class="cart-item-info">
@@ -248,18 +297,25 @@ function updateCart() {
 
         <div class="quantity-controls">
           <button onclick="changeQuantity(${item.id}, -1)">−</button>
+
           <span>${item.quantity}</span>
+
           <button onclick="changeQuantity(${item.id}, 1)">+</button>
         </div>
 
-        <button class="remove-btn" onclick="removeFromCart(${item.id})">
+        <button
+          class="remove-btn"
+          onclick="removeFromCart(${item.id})">
           Remove
         </button>
+
       </div>
     `;
   }).join("");
 
   cartTotal.textContent = formatPrice(total);
+
+  saveData();
 }
 
 // CHANGE QUANTITY
@@ -278,39 +334,50 @@ function changeQuantity(id, amount) {
   updateCart();
 }
 
-// REMOVE CART ITEM
+// REMOVE ITEM
 function removeFromCart(id) {
   cart = cart.filter(item => item.id !== id);
+
   saveData();
   updateCart();
-  showToast("Item removed!");
+
+  showToast("Item removed from cart!");
 }
 
 // WISHLIST
 function toggleWishlist(id) {
   if (wishlist.includes(id)) {
     wishlist = wishlist.filter(item => item !== id);
-    showToast("Removed from wishlist");
+    showToast("Removed from wishlist!");
   } else {
     wishlist.push(id);
     showToast("Added to wishlist!");
   }
 
   saveData();
+
   renderProducts();
   renderWishlist();
 }
 
 // DISPLAY WISHLIST
 function renderWishlist() {
-  wishlistCount.textContent = wishlist.length;
+  wishlist = wishlist.filter(id =>
+    products.some(product => product.id === id)
+  );
 
   const savedProducts = products.filter(product =>
     wishlist.includes(product.id)
   );
 
-  wishlistGrid.innerHTML = savedProducts.map(createProductCard).join("");
+  wishlistCount.textContent = wishlist.length;
+
+  wishlistGrid.innerHTML =
+    savedProducts.map(createProductCard).join("");
+
   wishlistEmpty.hidden = savedProducts.length !== 0;
+
+  saveData();
 }
 
 // PRODUCT DETAILS
@@ -320,6 +387,7 @@ function showDetails(id) {
   if (!product) return;
 
   alert(
+    "📱 MG MOBILES\n\n" +
     "Product: " + product.name +
     "\nBrand: " + product.brand +
     "\nPrice: " + formatPrice(product.price)
@@ -330,22 +398,34 @@ function showDetails(id) {
 searchInput.addEventListener("input", renderProducts);
 
 // BRAND FILTER
-brandFilter.addEventListener("change", renderProducts);
+brandFilter.addEventListener("change", () => {
+  selectedCategory = "all";
 
-// SORT FILTER
+  document.querySelectorAll(".category-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === "all"
+    );
+  });
+
+  renderProducts();
+});
+
+// SORT
 sortFilter.addEventListener("change", renderProducts);
 
 // CATEGORY FILTER
 document.querySelectorAll(".category-btn").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".category-btn").forEach(btn =>
-      btn.classList.remove("active")
-    );
+    document.querySelectorAll(".category-btn").forEach(btn => {
+      btn.classList.remove("active");
+    });
 
     button.classList.add("active");
-    selectedCategory = button.dataset.category;
 
+    selectedCategory = button.dataset.category;
     brandFilter.value = "all";
+
     renderProducts();
   });
 });
@@ -353,8 +433,10 @@ document.querySelectorAll(".category-btn").forEach(button => {
 // CLEAR CART
 document.getElementById("clearCart").addEventListener("click", () => {
   cart = [];
+
   saveData();
   updateCart();
+
   showToast("Cart cleared!");
 });
 
@@ -365,43 +447,114 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
     return;
   }
 
-  alert(
-    "Thank you for shopping at MG MOBILES!\n\n" +
-    "Your order total is " + cartTotal.textContent +
-    "\n\nThis is a demo checkout. No real payment was made."
+  const confirmed = confirm(
+    "MG MOBILES\n\nOrder Total: " +
+    cartTotal.textContent +
+    "\n\nThis is a demo checkout. Continue?"
   );
+
+  if (confirmed) {
+    alert(
+      "Thank you for choosing MG MOBILES!\n\n" +
+      "This demo does not create a real order or process payment."
+    );
+  }
 });
 
 // DARK / LIGHT MODE
 const themeToggle = document.getElementById("themeToggle");
 
-if (localStorage.getItem("mgTheme") === "light") {
-  document.body.classList.add("light");
-  themeToggle.textContent = "☀️";
+function applyTheme(theme) {
+  const isLight = theme === "light";
+
+  document.body.classList.toggle("light", isLight);
+
+  themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+  localStorage.setItem("mgTheme", theme);
 }
 
+applyTheme(localStorage.getItem("mgTheme") || "dark");
+
 themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("light");
+  const newTheme = document.body.classList.contains("light")
+    ? "dark"
+    : "light";
 
-  const isLight = document.body.classList.contains("light");
-
-  themeToggle.textContent = isLight ? "☀️" : "🌙";
-  localStorage.setItem("mgTheme", isLight ? "light" : "dark");
+  applyTheme(newTheme);
 });
 
 // MOBILE MENU
-document.getElementById("menuToggle").addEventListener("click", () => {
-  document.getElementById("mainNav").classList.toggle("open");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+
+  menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
-document.querySelectorAll("#mainNav a").forEach(link => {
+mainNav.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => {
-    document.getElementById("mainNav").classList.remove("open");
+    mainNav.classList.remove("open");
+    menuToggle.textContent = "☰";
   });
 });
 
+// SCROLL PROGRESS + BACK TO TOP
+const scrollProgress = document.getElementById("scrollProgress");
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  scrollProgress.style.width = progress + "%";
+
+  backToTop.classList.toggle(
+    "visible",
+    window.scrollY > 400
+  );
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+// SCROLL REVEAL ANIMATION
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    revealObserver.observe(element);
+  });
+} else {
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+}
+
 // FOOTER YEAR
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
 // INITIALIZE WEBSITE
 fillBrands();
@@ -409,4 +562,4 @@ renderProducts();
 renderWishlist();
 updateCart();
 
-console.log("MG MOBILES website loaded successfully!");
+console.log("MG MOBILES Premium Website Loaded!");
